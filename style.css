@@ -1491,3 +1491,77 @@ body,
   .phase2-pilot-stats > div { display: flex; align-items: center; gap: 16px; }
   .phase2-pilot-stats span { margin: 0; }
 }
+
+/* Phase 3: Player Pathways and Game Master resources */
+#player-pathways, #first-listing, #resources { scroll-margin-top: 88px; }
+.pathways-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.pathway-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.pathway-card .info-number { margin: 0; }
+.pathway-card h3 { margin: 0; }
+.pathway-card .text-link { margin-top: auto; font-weight: 800; }
+.pathway-next-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin-top: 26px;
+  padding: clamp(22px, 4vw, 36px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.pathway-next-step h3 { font-size: 1.7rem; margin-bottom: 12px; }
+.pathway-next-step p { color: var(--muted); max-width: 70ch; }
+.pathway-next-step .gateway-actions { flex-shrink: 0; }
+.gm-onboarding-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(275px, .75fr);
+  gap: 20px;
+  align-items: start;
+}
+.gm-onboarding-aside { display: grid; gap: 18px; }
+.gm-onboarding-aside .info-card .button { margin-top: 12px; }
+.phase3-checklist { padding-left: 22px; margin: 16px 0 0; }
+.phase3-checklist li { margin: 0 0 11px; line-height: 1.55; }
+.academy-resource-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.academy-resource-card {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 27px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+.academy-resource-card h3 { font-size: 1.5rem; margin: 10px 0 12px; }
+.academy-resource-card > p { color: var(--muted); margin: 0 0 20px; }
+.academy-resource-card details { border-top: 1px solid var(--line); padding-top: 15px; }
+.academy-resource-card summary {
+  color: var(--forest-dark);
+  font-weight: 800;
+  cursor: pointer;
+  padding: 7px 0;
+}
+.academy-resource-card summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.academy-resource-card details ul { margin: 14px 0 0; padding-left: 21px; color: var(--muted); }
+.academy-resource-card details li { margin: 0 0 9px; }
+@media (max-width: 960px) {
+  .pathways-grid, .gm-onboarding-grid { grid-template-columns: 1fr; }
+  .gm-onboarding-aside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pathway-next-step { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 700px) {
+  .academy-resource-grid, .gm-onboarding-aside { grid-template-columns: 1fr; }
+  .pathway-next-step .gateway-actions { width: 100%; }
+}
