@@ -192,8 +192,10 @@
   <script src="script.js?v=20261202-redesign1"></script>
   <script>
     const openPlayerInterest = () => {
-      if (window.location.hash === "#player-interest-form" || window.location.hash === "#player-interest") {
+      const hash = window.location.hash;
+      if (hash === "#player-interest-form" || hash === "#player-interest") {
         document.querySelector("#player-interest .re-interest-disclosure")?.setAttribute("open", "");
+        window.requestAnimationFrame(() => document.querySelector(hash)?.scrollIntoView({block: "start"}));
       }
     };
     window.addEventListener("hashchange", openPlayerInterest);
