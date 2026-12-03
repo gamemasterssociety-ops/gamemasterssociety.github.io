@@ -113,6 +113,32 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!games.length) return showEmptyState(container, emptyMessage);
     games.forEach(game => {
       const fragment = gameTemplate.content.cloneNode(true);
+      // Genre-led cover treatments identify a mood without attaching unrelated
+      // stock photography to a specific GM's game.
+      const cover = fragment.querySelector(".re-card-art");
+      if (cover) {
+        const system = String(game.system || "").toLowerCase();
+        const title = String(game.title || "").toLowerCase();
+        let theme = "general";
+        let label = "Tabletop Stories";
+        if (system.includes("cthulhu")) { theme = "mystery"; label = "Investigation & Mystery"; }
+        else if (system.includes("twilight")) { theme = "survival"; label = "Survival & Strategy"; }
+        else if (title.includes("public access")) { theme = "analog"; label = "Analog Horror"; }
+        else if (system.includes("d&d") || system.includes("dungeons")) { theme = "fantasy"; label = "Fantasy Adventure"; }
+        cover.classList.add("re-cover-" + theme);
+        const coverLabel = cover.querySelector(".re-card-art-label");
+        if (coverLabel) coverLabel.textContent = label;
+        const artwork = String(game.cover_image || "").trim();
+        if (/^images\/[a-z0-9/_-]+\.(?:webp|png|jpe?g)$/i.test(artwork)) {
+          const img = document.createElement("img");
+          img.src = artwork;
+          img.alt = "";
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.className = "re-card-cover-photo";
+          cover.prepend(img);
+        }
+      }
       const subtitle = fragment.querySelector(".game-subtitle");
       subtitle.textContent = game.subtitle || "";
       subtitle.hidden = !game.subtitle;
