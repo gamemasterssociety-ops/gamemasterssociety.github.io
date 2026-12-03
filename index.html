@@ -20,45 +20,7 @@
   <title>Tabletop RPG Games in Greater Hartford, CT | Game Master Society</title>
   <link rel="preload" as="image" href="images/home-hero-real.svg" fetchpriority="high" />
   <link rel="stylesheet" href="style.css?v=20261202-redesign1" />
-  <style>
-    .game-card .game-card-badges {
-      display: grid;
-      grid-template-columns: 136px;
-      flex: 0 0 136px;
-      width: 136px;
-      align-content: start;
-    }
 
-    .game-card .game-card-badges .game-status,
-    .game-card .game-card-badges .game-format {
-      width: 136px;
-      min-width: 136px;
-      height: 40px;
-      min-height: 40px;
-      padding: 0 12px;
-      justify-content: center;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    @media (max-width: 600px) {
-      .game-card-top {
-        flex-direction: column;
-      }
-
-      .game-card .game-card-badges {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        flex-basis: auto;
-        width: 100%;
-      }
-
-      .game-card .game-card-badges .game-status,
-      .game-card .game-card-badges .game-format {
-        width: 100%;
-        min-width: 0;
-      }
-    }
-  </style>
 </head>
 <body>
   <div class="site-shell">
@@ -227,7 +189,7 @@
     </div></article></template>
   <template id="gm-card-template"><article class="gm-card"><h4 class="gm-name"></h4><p class="gm-role">Game Master</p><p class="gm-bio"></p><a class="button button-small button-secondary gm-link" target="_blank" rel="noopener noreferrer">Visit GM Channel</a></article></template>
 
-  <script src="script.js?v=20261029-phase1"></script>
+  <script src="script.js?v=20261202-redesign1"></script>
   <script>
     const openPlayerInterest = () => {
       if (window.location.hash === "#player-interest-form" || window.location.hash === "#player-interest") {
