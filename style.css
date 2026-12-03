@@ -2012,3 +2012,6 @@ details[open] > summary .re-expand-mark { transform:rotate(45deg); }
   .re-more-disclosure .re-game-grid { padding:0 16px 20px; }
   .re-interest-body { padding:0 16px 20px; }
 }
+
+/* Preserve deep links beneath the sticky header. */
+#current-games, #how-to-join, #community-games, #player-interest, #player-interest-form, #community-links { scroll-margin-top: 92px; }
